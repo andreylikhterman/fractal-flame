@@ -1,6 +1,6 @@
 COVERAGE_FILE ?= coverage.out
 
-TARGET ?= run # CHANGE THIS TO YOUR BINARY NAME/NAMES
+TARGET ?= flame
 
 .PHONY: build
 build:
@@ -11,5 +11,6 @@ build:
 ## test: run all tests
 .PHONY: test
 test:
-	@go test -coverpkg='github.com/es-debug/backend-academy-2024-go-template/...' --race -count=1 -coverprofile='$(COVERAGE_FILE)' ./...
+	@go test -coverpkg='flame/...' --race -count=1 -coverprofile='$(COVERAGE_FILE)' ./...
+	@go test -bench=. ./internal/application/generators/tests/benchmark_test.go
 	@go tool cover -func='$(COVERAGE_FILE)' | grep ^total | tr -s '\t'
