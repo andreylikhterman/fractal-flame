@@ -79,7 +79,7 @@ func (mtg *MultiThreadedGenerator) Generate(config domain.Config) domain.Fractal
 
 func (mtg *MultiThreadedGenerator) processPixel(pixel *domain.Pixel, color domain.Color) {
 	if pixel != nil {
-		if pixel.HitCount == 0 {
+		if atomic.LoadUint32(&pixel.HitCount) == 0 {
 			atomic.StoreUint32(&pixel.Color.R, color.R)
 			atomic.StoreUint32(&pixel.Color.G, color.G)
 			atomic.StoreUint32(&pixel.Color.B, color.B)
